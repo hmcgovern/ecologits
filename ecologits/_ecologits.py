@@ -74,6 +74,14 @@ def init_litellm_instrumentor() -> None:
         instrumentor.instrument()
 
 
+def init_openai_agents_instrumentor() -> None:
+    if importlib.util.find_spec("openai") is not None:
+        from ecologits.tracers.openai_agents_tracer import OpenAIAgentsInstrumentor
+
+        instrumentor = OpenAIAgentsInstrumentor()
+        instrumentor.instrument()
+
+
 _INSTRUMENTS = {
     "openai": init_openai_instrumentor,
     "anthropic": init_anthropic_instrumentor,
@@ -81,7 +89,8 @@ _INSTRUMENTS = {
     "huggingface_hub": init_huggingface_instrumentor,
     "cohere": init_cohere_instrumentor,
     "google_genai": init_google_genai_instrumentor,
-    "litellm": init_litellm_instrumentor
+    "litellm": init_litellm_instrumentor,
+    "openai_agents": init_openai_agents_instrumentor
 }
 
 
